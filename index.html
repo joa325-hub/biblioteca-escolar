@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biblioteca Escolar</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <main class="contenedor">
+    <header class="encabezado">
+      <div class="encabezado-top">
+        <div>
+          <p class="curso">Programación Web · Proyecto Final</p>
+          <h1>Biblioteca Escolar</h1>
+          <p>Catálogo, búsqueda, control de préstamos y devoluciones con Supabase.</p>
+        </div>
+
+        <div id="sesion-activa" class="sesion-box" hidden>
+          <span id="correo-usuario" class="correo-usuario"></span>
+          <button id="boton-cerrar-sesion" class="secundario" type="button">Cerrar sesión</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Vista de inicio de sesión -->
+    <section id="vista-login" class="panel login-panel">
+      <h2>Iniciar sesión</h2>
+      <p>Ingresa con tu cuenta registrada en Supabase Auth para administrar el sistema.</p>
+
+      <form id="formulario-login" novalidate>
+        <label for="login-correo">Correo electrónico</label>
+        <input id="login-correo" type="email" placeholder="admin@biblioteca.com" autocomplete="email">
+
+        <label for="login-password">Contraseña</label>
+        <input id="login-password" type="password" placeholder="••••••••" autocomplete="current-password">
+
+        <button type="submit">Entrar al sistema</button>
+      </form>
+
+      <p id="mensaje-login" class="mensaje" role="status" aria-live="polite"></p>
+    </section>
+
+    <!-- Aplicación principal -->
+    <div id="vista-app" hidden>
+      <section class="estadisticas" aria-label="Resumen de la biblioteca">
+        <div><span>Títulos</span><strong id="total-titulos">0</strong></div>
+        <div><span>Ejemplares</span><strong id="total-ejemplares">0</strong></div>
+        <div><span>Disponibles</span><strong id="total-disponibles">0</strong></div>
+        <div><span>Préstamos activos</span><strong id="total-prestamos">0</strong></div>
+      </section>
+
+      <section class="contenido">
+        <div class="columna-lateral">
+          <section class="panel">
+            <h2 id="titulo-formulario">Registrar libro</h2>
+            <p>Completa todos los campos requeridos.</p>
+
+            <form id="formulario-libro" novalidate>
+              <label for="titulo">Título del libro</label>
+              <input id="titulo" type="text" placeholder="Ej. Cien años de soledad" autocomplete="off">
+
+              <label for="autor">Autor</label>
+              <input id="autor" type="text" placeholder="Ej. Gabriel García Márquez" autocomplete="off">
+
+              <label for="categoria">Categoría</label>
+              <input id="categoria" type="text" placeholder="Ej. Literatura" autocomplete="off">
+
+              <label for="cantidad">Cantidad de copias</label>
+              <input id="cantidad" type="number" placeholder="Ej. 5" min="0" step="1">
+
+              <button type="submit">Guardar libro</button>
+              <button id="boton-cancelar" class="secundario" type="button" hidden>Cancelar edición</button>
+            </form>
+
+            <p id="mensaje" class="mensaje" role="status" aria-live="polite"></p>
+          </section>
+
+          <section class="panel panel-prestamo">
+            <h2>Registrar préstamo</h2>
+            <p>Selecciona un libro disponible y anota al solicitante.</p>
+
+            <form id="formulario-prestamo" novalidate>
+              <label for="prestamo-libro">Libro disponible</label>
+              <select id="prestamo-libro">
+                <option value="">Selecciona un libro...</option>
+              </select>
+
+              <label for="prestamo-solicitante">Nombre del solicitante</label>
+              <input id="prestamo-solicitante" type="text" placeholder="Ej. Ana López" autocomplete="off">
+
+              <button type="submit">Prestar libro</button>
+            </form>
+
+            <p id="mensaje-prestamo" class="mensaje" role="status" aria-live="polite"></p>
+          </section>
+        </div>
+
+        <div class="columna-principal">
+          <section class="panel panel-tabla">
+            <div class="cabecera-seccion">
+              <div>
+                <h2>Catálogo de libros</h2>
+                <p>Busca, filtra o edita los registros de la tabla <code>libros</code>.</p>
+              </div>
+              <button id="boton-recargar" type="button">Recargar datos</button>
+            </div>
+
+            <div class="filtros">
+              <div class="campo-filtro">
+                <label for="buscar-texto">Buscar por título o autor</label>
+                <input id="buscar-texto" type="search" placeholder="Escribe para buscar..." autocomplete="off">
+              </div>
+
+              <div class="campo-filtro">
+                <label for="filtro-categoria">Categoría</label>
+                <select id="filtro-categoria">
+                  <option value="todas">Todas las categorías</option>
+                </select>
+              </div>
+
+              <div class="campo-filtro">
+                <label for="filtro-disponibilidad">Disponibilidad</label>
+                <select id="filtro-disponibilidad">
+                  <option value="todos">Todos</option>
+                  <option value="disponibles">Con copias disponibles</option>
+                  <option value="agotados">Sin copias disponibles</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="tabla-contenedor">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Título</th>
+                    <th>Autor</th>
+                    <th>Categoría</th>
+                    <th>Copias</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="lista-libros"></tbody>
+              </table>
+            </div>
+
+            <p id="estado-vacio" class="estado-vacio" hidden>No hay libros que coincidan con el filtro.</p>
+          </section>
+
+          <section class="panel panel-tabla">
+            <h2>Préstamos y devoluciones</h2>
+            <p>Historial vinculado con <code>prestamos</code>. Al devolver, se restaura una copia disponible.</p>
+
+            <div class="tabla-contenedor">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Libro</th>
+                    <th>Solicitante</th>
+                    <th>Estado</th>
+                    <th>Fecha</th>
+                    <th>Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="lista-prestamos"></tbody>
+              </table>
+            </div>
+
+            <p id="prestamos-vacio" class="estado-vacio" hidden>No hay préstamos registrados.</p>
+          </section>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      Sistema de Biblioteca · HTML, CSS, JavaScript y Supabase
+    </footer>
+  </main>
+</body>
+
+</html>
