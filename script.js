@@ -1,5 +1,5 @@
 // Configuración de Supabase
-const SUPABASE_URL = "https://ppqcsnynokteenhcbkhm.supabase.co";
+const SUPABASE_URL = "https://ocfptyryubzkmvltbvpn.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_ZVnvjruX5bY2q2lQfACIYg_HW7crnvA";
 
 const supabaseClient = supabase.createClient(
