@@ -1,3 +1,8 @@
+
+/* =========================================
+   CONFIGURACIÓN GENERAL
+========================================= */
+
 * {
   box-sizing: border-box;
 }
@@ -15,60 +20,136 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   color: #2b2927;
-  background: linear-gradient(135deg, #dcd5c9 0%, #eae3d7 48%, #d2c8b8 100%);
+
+  background: linear-gradient(
+    135deg,
+    #c8b9a3 0%,
+    #e9dfd0 45%,
+    #b9a48b 100%
+  );
 }
 
-/* Ondas estilo XMB de PSP en escala de grises cálidos y café horchata */
+/* =========================================
+   FONDO ANIMADO ESTILO PSP XMB
+========================================= */
+
 body::before,
 body::after {
   content: "";
   position: fixed;
-  left: -25%;
-  width: 150%;
-  height: 140%;
+  left: -35%;
+  width: 170%;
+  height: 160%;
   pointer-events: none;
   z-index: 0;
+  will-change: transform;
 }
+
+/* Primera capa: ondas claras */
 
 body::before {
-  top: -30%;
+  top: -45%;
+
   background:
-    radial-gradient(ellipse 65% 28% at 30% 45%, rgba(252, 249, 244, 0.75) 0%, rgba(252, 249, 244, 0) 70%),
-    radial-gradient(ellipse 70% 32% at 75% 60%, rgba(166, 138, 110, 0.32) 0%, rgba(166, 138, 110, 0) 72%);
-  animation: ondaPspUno 14s ease-in-out infinite alternate;
+    radial-gradient(
+      ellipse 65% 25% at 25% 45%,
+      rgba(255, 252, 244, 0.85) 0%,
+      rgba(255, 252, 244, 0) 75%
+    ),
+    radial-gradient(
+      ellipse 70% 30% at 75% 55%,
+      rgba(213, 190, 160, 0.75) 0%,
+      transparent 75%
+    ),
+    radial-gradient(
+      ellipse 55% 20% at 50% 80%,
+      rgba(255, 255, 255, 0.65) 0%,
+      transparent 75%
+    );
+
+  filter: blur(12px);
+  opacity: 0.95;
+  animation: ondaPspUno 11s ease-in-out infinite alternate;
 }
 
+/* Segunda capa: ondas café */
+
 body::after {
-  bottom: -35%;
+  bottom: -55%;
+
   background:
-    radial-gradient(ellipse 75% 26% at 65% 50%, rgba(255, 253, 249, 0.65) 0%, rgba(255, 253, 249, 0) 68%),
-    radial-gradient(ellipse 60% 30% at 25% 55%, rgba(110, 84, 62, 0.24) 0%, rgba(110, 84, 62, 0) 72%);
-  animation: ondaPspDos 18s ease-in-out infinite alternate;
+    radial-gradient(
+      ellipse 75% 28% at 65% 40%,
+      rgba(125, 91, 62, 0.55) 0%,
+      transparent 75%
+    ),
+    radial-gradient(
+      ellipse 65% 25% at 20% 65%,
+      rgba(240, 224, 202, 0.85) 0%,
+      transparent 75%
+    ),
+    radial-gradient(
+      ellipse 60% 20% at 85% 80%,
+      rgba(153, 119, 87, 0.45) 0%,
+      transparent 75%
+    );
+
+  filter: blur(18px);
+  opacity: 0.9;
+  animation: ondaPspDos 15s ease-in-out infinite alternate;
 }
+
+/* Animación de la primera onda */
 
 @keyframes ondaPspUno {
   0% {
-    transform: translate3d(-4%, -2%, 0) rotate(-3deg) scale(1);
+    transform: translate(-5%, -3%) rotate(-8deg) scale(1);
   }
+
+  25% {
+    transform: translate(3%, 4%) rotate(3deg) scale(1.08);
+  }
+
   50% {
-    transform: translate3d(3%, 2%, 0) rotate(2deg) scale(1.05);
+    transform: translate(7%, -2%) rotate(8deg) scale(1.04);
   }
+
+  75% {
+    transform: translate(-2%, 5%) rotate(-4deg) scale(1.1);
+  }
+
   100% {
-    transform: translate3d(5%, -3%, 0) rotate(4deg) scale(1.02);
+    transform: translate(5%, -5%) rotate(6deg) scale(1.02);
   }
 }
 
+/* Animación de la segunda onda */
+
 @keyframes ondaPspDos {
   0% {
-    transform: translate3d(4%, 2%, 0) rotate(3deg) scale(1.03);
+    transform: translate(5%, 4%) rotate(8deg) scale(1.05);
   }
+
+  25% {
+    transform: translate(-5%, -3%) rotate(-5deg) scale(0.98);
+  }
+
   50% {
-    transform: translate3d(-3%, -2%, 0) rotate(-2deg) scale(0.98);
+    transform: translate(-8%, 4%) rotate(-9deg) scale(1.08);
   }
+
+  75% {
+    transform: translate(3%, -5%) rotate(4deg) scale(1.02);
+  }
+
   100% {
-    transform: translate3d(-5%, 3%, 0) rotate(-4deg) scale(1.04);
+    transform: translate(-4%, 3%) rotate(-6deg) scale(1.1);
   }
 }
+
+/* =========================================
+   CONTENEDOR PRINCIPAL
+========================================= */
 
 .contenedor {
   position: relative;
@@ -90,6 +171,10 @@ code {
   background-color: rgba(214, 206, 194, 0.65);
   font-size: 0.9em;
 }
+
+/* =========================================
+   ENCABEZADO
+========================================= */
 
 .encabezado {
   margin-bottom: 24px;
@@ -157,10 +242,18 @@ h2 {
   color: #5e5954;
 }
 
+/* =========================================
+   INICIO DE SESIÓN
+========================================= */
+
 .login-panel {
   max-width: 440px;
   margin: 16px auto 0;
 }
+
+/* =========================================
+   ESTADÍSTICAS
+========================================= */
 
 .estadisticas {
   display: grid;
@@ -189,6 +282,10 @@ h2 {
   color: #262422;
 }
 
+/* =========================================
+   DISTRIBUCIÓN DEL CONTENIDO
+========================================= */
+
 .contenido {
   display: grid;
   grid-template-columns: 340px 1fr;
@@ -202,6 +299,10 @@ h2 {
   flex-direction: column;
   gap: 20px;
 }
+
+/* =========================================
+   PANELES
+========================================= */
 
 .panel {
   padding: 22px;
@@ -223,6 +324,10 @@ h2 {
   margin-top: 0;
 }
 
+/* =========================================
+   FILTROS
+========================================= */
+
 .filtros {
   display: grid;
   grid-template-columns: 1.4fr 1fr 1fr;
@@ -235,6 +340,10 @@ h2 {
   flex-direction: column;
   gap: 6px;
 }
+
+/* =========================================
+   FORMULARIOS
+========================================= */
 
 form {
   display: flex;
@@ -272,6 +381,10 @@ select:focus {
   outline: 2px solid #dfd3c3;
 }
 
+/* =========================================
+   BOTONES
+========================================= */
+
 button {
   margin-top: 12px;
   padding: 11px 14px;
@@ -304,6 +417,10 @@ button.secundario:hover:not(:disabled) {
   background-color: #cdc3b4;
 }
 
+/* =========================================
+   MENSAJES
+========================================= */
+
 .mensaje {
   min-height: 22px;
   margin: 14px 0 0;
@@ -317,6 +434,10 @@ button.secundario:hover:not(:disabled) {
 .mensaje.exito {
   color: #5c4532;
 }
+
+/* =========================================
+   TABLAS
+========================================= */
 
 .tabla-contenedor {
   overflow-x: auto;
@@ -350,6 +471,10 @@ tbody tr:hover {
   background-color: rgba(239, 233, 222, 0.85);
 }
 
+/* =========================================
+   ESTADOS DE PRÉSTAMOS
+========================================= */
+
 .badge {
   display: inline-block;
   padding: 3px 8px;
@@ -367,6 +492,10 @@ tbody tr:hover {
   color: #3a4f3f;
   background-color: #d8e5da;
 }
+
+/* =========================================
+   ACCIONES DE TABLA
+========================================= */
 
 .acciones-tabla {
   display: flex;
@@ -410,6 +539,10 @@ tbody tr:hover {
   background-color: #384c3c;
 }
 
+/* =========================================
+   ESTADO VACÍO Y PIE DE PÁGINA
+========================================= */
+
 .estado-vacio {
   padding: 28px 10px;
   color: #6b6661;
@@ -423,12 +556,20 @@ footer {
   text-align: center;
 }
 
+/* =========================================
+   ACCESIBILIDAD: MOVIMIENTO REDUCIDO
+========================================= */
+
 @media (prefers-reduced-motion: reduce) {
   body::before,
   body::after {
     animation: none;
   }
 }
+
+/* =========================================
+   DISEÑO RESPONSIVO
+========================================= */
 
 @media (max-width: 960px) {
   .estadisticas {
@@ -463,4 +604,314 @@ footer {
   .panel {
     padding: 16px;
   }
+}
+
+/* =====================================================
+   HORCHATA MIRROR — LIQUID GLASS
+   Se integra sobre el diseño original sin eliminarlo.
+===================================================== */
+
+/* Cristal principal */
+.panel,
+.sesion-box,
+.estadisticas div,
+.login-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  border-radius: 22px;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 252, 245, 0.66),
+      rgba(226, 211, 190, 0.30) 48%,
+      rgba(255, 255, 255, 0.42)
+    );
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  backdrop-filter: blur(24px) saturate(170%);
+  box-shadow:
+    0 18px 45px rgba(85, 61, 40, 0.13),
+    0 4px 12px rgba(85, 61, 40, 0.07),
+    inset 0 1px 1px rgba(255, 255, 255, 0.88),
+    inset 0 -1px 1px rgba(125, 91, 62, 0.10);
+}
+
+/* Reflejo superior del cristal */
+.panel::before,
+.sesion-box::before,
+.estadisticas div::before,
+.login-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  background:
+    linear-gradient(
+      125deg,
+      rgba(255, 255, 255, 0.72) 0%,
+      rgba(255, 255, 255, 0.20) 24%,
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 15% 0%,
+      rgba(255, 255, 255, 0.58),
+      transparent 55%
+    );
+}
+
+/* Brillo y movimiento sutil al pasar el cursor */
+.panel,
+.sesion-box,
+.estadisticas div {
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.panel:hover,
+.estadisticas div:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 22px 50px rgba(85, 61, 40, 0.18),
+    0 5px 15px rgba(85, 61, 40, 0.08),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95);
+}
+
+/* Campos translúcidos */
+input,
+select {
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  border-radius: 13px;
+  color: #3b2d22;
+  background: rgba(255, 252, 246, 0.48);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 3px rgba(105, 78, 53, 0.08),
+    0 3px 10px rgba(105, 78, 53, 0.04);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+input:focus,
+select:focus {
+  border-color: rgba(133, 96, 64, 0.65);
+  outline: none;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow:
+    0 0 0 4px rgba(174, 139, 105, 0.16),
+    inset 0 1px 3px rgba(105, 78, 53, 0.08);
+}
+
+/* Botones con acabado de vidrio café */
+button {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 13px;
+  color: #fffaf3;
+  background: linear-gradient(145deg, #8b6a4b, #60452f);
+  box-shadow:
+    0 7px 16px rgba(82, 57, 36, 0.20),
+    inset 0 1px 1px rgba(255, 255, 255, 0.28);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    filter 0.25s ease;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  background: linear-gradient(145deg, #987653, #6c5037);
+  box-shadow:
+    0 10px 22px rgba(82, 57, 36, 0.25),
+    inset 0 1px 1px rgba(255, 255, 255, 0.34);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+button.secundario {
+  color: #594431;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  background: rgba(255, 250, 241, 0.55);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+/* Tablas dentro de una superficie de cristal */
+.tabla-contenedor {
+  overflow-x: auto;
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  border-radius: 17px;
+  background: rgba(255, 252, 246, 0.30);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.65),
+    0 8px 22px rgba(85, 61, 40, 0.07);
+}
+
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+th {
+  color: #fffaf3;
+  background: linear-gradient(135deg, #806044, #5f4632);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+th:first-child {
+  border-top-left-radius: 13px;
+}
+
+th:last-child {
+  border-top-right-radius: 13px;
+}
+
+td {
+  background: rgba(255, 252, 246, 0.28);
+  border-bottom: 1px solid rgba(142, 112, 82, 0.13);
+}
+
+tbody tr:nth-child(even) td {
+  background: rgba(225, 210, 190, 0.25);
+}
+
+tbody tr:hover td {
+  background: rgba(255, 255, 255, 0.52);
+}
+
+/* Etiquetas de estado con apariencia suave */
+.badge-prestado {
+  color: #70502f;
+  background: rgba(226, 199, 164, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+}
+
+.badge-devuelto {
+  color: #3e5a43;
+  background: rgba(204, 222, 202, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.68);
+}
+
+/* Botones de acciones de tabla */
+.editar,
+.eliminar,
+.devolver {
+  border-radius: 10px;
+}
+
+.editar {
+  color: #4d3826;
+  background: linear-gradient(145deg, #e7d2b7, #c6a987);
+}
+
+.eliminar {
+  color: #fffaf3;
+  background: linear-gradient(145deg, #927d6c, #6c594b);
+}
+
+.devolver {
+  color: #fffaf3;
+  background: linear-gradient(145deg, #71856e, #4b6350);
+}
+
+/* Texto más legible sobre las superficies */
+.correo-usuario,
+label,
+.estadisticas span {
+  color: #574331;
+}
+
+h1,
+h2,
+.estadisticas strong {
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.38);
+}
+
+/* Ajustes para pantallas pequeñas */
+@media (max-width: 560px) {
+  .panel,
+  .sesion-box,
+  .estadisticas div,
+  .login-panel {
+    border-radius: 18px;
+  }
+
+  .sesion-box {
+    flex-wrap: wrap;
+  }
+}
+
+/* Respeta la preferencia de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .sesion-box,
+  .estadisticas div,
+  button {
+    transition: none;
+  }
+
+  .panel:hover,
+  .estadisticas div:hover,
+  button:hover:not(:disabled) {
+    transform: none;
+  }
+  /* =========================================
+   BORDES TRANSLÚCIDOS - HORCHATA MIRROR
+========================================= */
+
+/* Paneles y tarjetas */
+.panel,
+.sesion-box,
+.estadisticas div,
+.tabla-contenedor {
+    border: 1px solid rgba(255, 255, 255, 0.42) !important;
+    box-shadow:
+        0 8px 30px rgba(80, 52, 30, 0.10),
+        inset 0 1px 2px rgba(255, 255, 255, 0.65),
+        inset 0 -1px 2px rgba(255, 255, 255, 0.12);
+}
+
+/* Tablas */
+table,
+th,
+td {
+    border-color: rgba(255, 255, 255, 0.28) !important;
+}
+
+/* Campos de texto */
+input,
+select,
+textarea {
+    border: 1px solid rgba(255, 255, 255, 0.48) !important;
+    box-shadow:
+        inset 0 1px 3px rgba(255, 255, 255, 0.35),
+        0 2px 8px rgba(80, 52, 30, 0.06);
+}
+
+/* Botones */
+button {
+    border: 1px solid rgba(255, 255, 255, 0.40) !important;
+}
+
+/* Reflejo al pasar el cursor */
+.panel:hover,
+.sesion-box:hover,
+.tabla-contenedor:hover {
+    border-color: rgba(255, 255, 255, 0.75) !important;
+    box-shadow:
+        0 12px 35px rgba(80, 52, 30, 0.13),
+        inset 0 1px 3px rgba(255, 255, 255, 0.75);
+}
 }
